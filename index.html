@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableaux d'art DGAE</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: gallery wall. One framed work with a museum label beneath; list view when no work is selected. */
+:root{--bg:#e9ecef;--panel:#f8f9fa;--ink:#161a21;--mute:#5a6472;--line:#cdd3da;--accent:#1d4e9e;--mat:#ffffff;
+--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1b212a;--ink:#eef1f5;--mute:#9aa5b4;--line:#2d3642;--accent:#7fa8ee;--mat:#232a35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1b212a;--ink:#eef1f5;--mute:#9aa5b4;--line:#2d3642;--accent:#7fa8ee;--mat:#232a35;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+header b{font:700 13px var(--head);letter-spacing:.08em;text-transform:uppercase}
+header span{font-size:13px;color:var(--mute)}
+.frame{background:var(--mat);border:1px solid var(--line);padding:clamp(14px,5vw,28px);display:flex;justify-content:center}
+.frame img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;object-fit:contain}
+.label{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.num{font:700 15px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(22px,6vw,28px)/1.2 var(--head);margin:0;text-wrap:balance}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+dd{margin:0;min-width:0}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav a{flex:1;text-align:center;padding:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+.nav a:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.row{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);padding:8px;color:var(--ink);text-decoration:none;min-width:0}
+.row .th{aspect-ratio:1;background:var(--mat);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.row img{max-width:100%;max-height:100%;display:block}
+.row small{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.row b{font:700 13px var(--head);color:var(--accent)}
+h2{font:700 20px var(--head);margin:0}
+.foot{font-size:12px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var T=[{"n":"01","zone":"Hall DGAE","d":"Tableau - symbole de paix (cadre bois)"},{"n":"02","zone":"B3-201","d":"Tableau - feuilles (tons ocre/terre)"},{"n":"03","zone":"B3-201","d":"Diptyque - panneau haut (ciel rose/bleu)"},{"n":"04","zone":"B3-201","d":"Diptyque - panneau bas (mer turquoise)"},{"n":"05","zone":"B3-201","d":"Tableau - épis colorés (fond ocre)"},{"n":"06","zone":"B3-201","d":"Tableau - épis colorés (fond vert)"},{"n":"07","zone":"B3-201","d":"Tableau - abstrait bleu"},{"n":"08","zone":"B3-200","d":"Tableau - feuilles blanches sur fond bleu nuit"},{"n":"09","zone":"Hall DGAE","d":"Tableau - formes abstraites (cadre bois)"},{"n":"10","zone":"Hall DGAE","d":"Tableau - calligraphie noire (cadre bois)"},{"n":"11","zone":"B3-201","d":"Gravures sur bois - panneau de 9 portraits"},{"n":"12","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C1"},{"n":"13","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C2"},{"n":"14","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C3"},{"n":"15","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C4"},{"n":"16","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C5"},{"n":"17","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C6"},{"n":"18","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C7"},{"n":"19","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C8"},{"n":"20","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C9"},{"n":"21","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C10"},{"n":"22","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C11"},{"n":"23","zone":"B3-200","d":"Mur de 48 petits tableaux - L1C12"},{"n":"24","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C1"},{"n":"25","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C2"},{"n":"26","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C3"},{"n":"27","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C4"},{"n":"28","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C5"},{"n":"29","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C6"},{"n":"30","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C7"},{"n":"31","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C8"},{"n":"32","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C9"},{"n":"33","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C10"},{"n":"34","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C11"},{"n":"35","zone":"B3-200","d":"Mur de 48 petits tableaux - L2C12"},{"n":"36","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C1"},{"n":"37","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C2"},{"n":"38","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C3"},{"n":"39","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C4"},{"n":"40","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C5"},{"n":"41","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C6"},{"n":"42","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C7"},{"n":"43","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C8"},{"n":"44","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C9"},{"n":"45","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C10"},{"n":"46","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C11"},{"n":"47","zone":"B3-200","d":"Mur de 48 petits tableaux - L3C12"},{"n":"48","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C1"},{"n":"49","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C2"},{"n":"50","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C3"},{"n":"51","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C4"},{"n":"52","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C5"},{"n":"53","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C6"},{"n":"54","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C7"},{"n":"55","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C8"},{"n":"56","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C9"},{"n":"57","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C10"},{"n":"58","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C11"},{"n":"59","zone":"B3-200","d":"Mur de 48 petits tableaux - L4C12"},{"n":"60","zone":"Couloir vers Archive B219","d":"Tableau - figure jaune au bord de la mer"},{"n":"61","zone":"Couloir vers Archive B209","d":"Tableau - poing noir (signé Zribi Oumaima)"},{"n":"62","zone":"Couloir vers Archive B219","d":"Tableau - abstrait rose et jaune"},{"n":"63","zone":"Couloir vers Archive B219","d":"Tableau - deux yeux sur fond jaune/rose"},{"n":"64","zone":"Couloir vers Archive B219","d":"Tableau - soleil levant (diptyque, gauche)"},{"n":"65","zone":"Couloir vers Archive B219","d":"Tableau - abstrait jaune (diptyque, droite)"},{"n":"66","zone":"Couloir vers Archive B209","d":"Tableau - abstrait violet et ocre (au-dessus des chaises)"},{"n":"67","zone":"Couloir vers Archive B209","d":"Triptyque - panneau gauche"},{"n":"68","zone":"Couloir vers Archive B209","d":"Triptyque - panneau central (turquoise)"},{"n":"69","zone":"Couloir vers Archive B209","d":"Triptyque - panneau droit (Tunisie)"},{"n":"70","zone":"Couloir vers Archive B219","d":"Tableau - spirale bleue et ocre"},{"n":"71","zone":"B2-116","d":"Tableau - épis colorés (fond vert foncé)"},{"n":"72","zone":"B2-116","d":"Tableau - main sur fond bleu et damier ocre"},{"n":"73","zone":"B2-116","d":"Tableau - épis colorés (fond vert clair)"},{"n":"74","zone":"B2-110","d":"Tableau - aquarelle et motifs noirs (signé Jomni Sirine, cadre bois)"}];
+var ZONES={"B3-200":"Salle de réunions Ibn Rachiq","B3-201":"Direction générale des affaires estudiantines"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var HEAD='<header><b>MES · DGAE</b><span>Inventaire des tableaux d\u2019art</span></header>';
+function render(){
+  var h=(location.hash||'').replace('#','');
+  var m=h.match(/^t(\d{2})$/),i=m?T.findIndex(function(t){return t.n===m[1]}):-1,app=document.getElementById('app');
+  if(i<0){
+    document.title="Tableaux d'art DGAE";
+    app.innerHTML=HEAD+'<h2>'+T.length+' tableaux</h2><div class="list">'+T.map(function(t){
+      return '<a class="row" href="#t'+t.n+'"><div class="th"><img loading="lazy" src="img/'+t.n+'.jpg" alt=""></div><b>N\u00b0'+t.n+'</b><small>'+esc(t.d)+'</small></a>'}).join('')+'</div>';
+    return;
+  }
+  var t=T[i],p=T[i-1],n=T[i+1],z=ZONES[t.zone];
+  document.title='Tableau N\u00b0'+t.n+' \u2013 DGAE';
+  app.innerHTML=HEAD+
+  '<div class="frame"><img src="img/'+t.n+'.jpg" alt="'+esc(t.d)+'"></div>'+
+  '<section class="label"><div class="num">Tableau N\u00b0'+t.n+' / '+T.length+'</div><h1>'+esc(t.d)+'</h1>'+
+  '<dl><dt>Zone</dt><dd>'+esc(t.zone)+(z?'<br><span style="color:var(--mute)">'+esc(z)+'</span>':'')+'</dd>'+
+  '<dt>Lieu</dt><dd>Direction G\u00e9n\u00e9rale des Affaires Estudiantines</dd></dl></section>'+
+  '<nav class="nav"><a href="'+(p?'#t'+p.n:'#t'+t.n)+'" aria-disabled="'+!p+'">\u2190 N\u00b0'+(p?p.n:'')+'</a><a href="#">Tous</a><a href="'+(n?'#t'+n.n:'#t'+t.n)+'" aria-disabled="'+!n+'">N\u00b0'+(n?n.n:'')+' \u2192</a></nav>';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
